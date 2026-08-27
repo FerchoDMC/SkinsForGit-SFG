@@ -1,0 +1,13 @@
+node_modules
+dist
+build
+.turbo
+.cache
+*.log
+.env
+.env.local
+*.tsbuildinfo
+coverage
+.DS_Store
+*.sqlite
+*.sqlite-journal

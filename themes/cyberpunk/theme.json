@@ -1,0 +1,28 @@
+{
+  "name": "Cyberpunk",
+  "version": "1.0.0",
+  "description": "High-contrast neon pink and yellow cyber-dystopian terminal aesthetic",
+  "colors": {
+    "background": "#0b0014",
+    "surface": "#160029",
+    "primary": "#ff007f",
+    "secondary": "#ffe600",
+    "success": "#00ff9f",
+    "warning": "#ff9900",
+    "error": "#ff003c",
+    "text": "#fcee09",
+    "muted": "#7a5980",
+    "border": "#ff007f44",
+    "glow": "#ff007f"
+  },
+  "effects": {
+    "glow": true,
+    "scanlines": true,
+    "animations": true,
+    "crt": false
+  },
+  "typography": {
+    "font": "'Rajdhani', sans-serif",
+    "monoFont": "'Fira Code', monospace"
+  }
+}

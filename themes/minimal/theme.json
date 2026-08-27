@@ -1,0 +1,28 @@
+{
+  "name": "Minimal",
+  "version": "1.0.0",
+  "description": "Ultra-clean monochrome grayscale with zero distraction",
+  "colors": {
+    "background": "#000000",
+    "surface": "#121212",
+    "primary": "#ffffff",
+    "secondary": "#a0a0a0",
+    "success": "#ffffff",
+    "warning": "#d4d4d4",
+    "error": "#ff4444",
+    "text": "#eeeeee",
+    "muted": "#777777",
+    "border": "#282828",
+    "glow": "#ffffff"
+  },
+  "effects": {
+    "glow": false,
+    "scanlines": false,
+    "animations": false,
+    "crt": false
+  },
+  "typography": {
+    "font": "'Geist', -apple-system, BlinkMacSystemFont, sans-serif",
+    "monoFont": "'Geist Mono', monospace"
+  }
+}

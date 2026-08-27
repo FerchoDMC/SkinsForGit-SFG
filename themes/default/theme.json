@@ -1,0 +1,28 @@
+{
+  "name": "SFG Default",
+  "version": "1.0.0",
+  "description": "Clean, sleek and professional dark UI for developers",
+  "colors": {
+    "background": "#0d1117",
+    "surface": "#161b22",
+    "primary": "#58a6ff",
+    "secondary": "#8b949e",
+    "success": "#3fb950",
+    "warning": "#d29922",
+    "error": "#f85149",
+    "text": "#c9d1d9",
+    "muted": "#8b949e",
+    "border": "#30363d",
+    "glow": "#58a6ff"
+  },
+  "effects": {
+    "glow": false,
+    "scanlines": false,
+    "animations": true,
+    "crt": false
+  },
+  "typography": {
+    "font": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "monoFont": "'JetBrains Mono', 'Fira Code', monospace"
+  }
+}

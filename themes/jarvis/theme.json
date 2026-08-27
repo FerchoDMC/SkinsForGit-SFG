@@ -1,0 +1,28 @@
+{
+  "name": "JARVIS",
+  "version": "1.0.0",
+  "description": "Futuristic HUD and observability interface with cyan neon accents",
+  "colors": {
+    "background": "#050a0e",
+    "surface": "#09141c",
+    "primary": "#00f0ff",
+    "secondary": "#0088ff",
+    "success": "#00ff88",
+    "warning": "#ffd700",
+    "error": "#ff3366",
+    "text": "#d8f6ff",
+    "muted": "#4d7888",
+    "border": "#00f0ff33",
+    "glow": "#00f0ff"
+  },
+  "effects": {
+    "glow": true,
+    "scanlines": true,
+    "animations": true,
+    "crt": false
+  },
+  "typography": {
+    "font": "'Orbitron', 'Inter', sans-serif",
+    "monoFont": "'JetBrains Mono', monospace"
+  }
+}

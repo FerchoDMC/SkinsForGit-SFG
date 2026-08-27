@@ -1,0 +1,22 @@
+{
+  "name": "sfg-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SkinsForGit - Local-first Git visualization, customization and README generation platform",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"@sfg/*\" dev",
+    "dev:web": "pnpm --filter @sfg/web dev",
+    "dev:server": "pnpm --filter @sfg/server dev",
+    "build": "pnpm --filter \"@sfg/*\" build",
+    "test": "pnpm --filter \"@sfg/*\" test",
+    "typecheck": "pnpm --filter \"@sfg/*\" typecheck",
+    "lint": "pnpm --filter \"@sfg/*\" lint",
+    "clean": "pnpm --filter \"@sfg/*\" clean"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "prettier": "^3.5.2",
+    "vitest": "^3.0.7"
+  },
+  "packageManager": "pnpm@10.5.2"
+}

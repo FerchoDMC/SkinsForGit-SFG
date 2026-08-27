@@ -1,0 +1,28 @@
+{
+  "name": "Matrix",
+  "version": "1.0.0",
+  "description": "Monochrome terminal green phosphor CRT look",
+  "colors": {
+    "background": "#020d04",
+    "surface": "#041a08",
+    "primary": "#00ff41",
+    "secondary": "#008f11",
+    "success": "#00ff66",
+    "warning": "#a6e22e",
+    "error": "#ff2a2a",
+    "text": "#c8ffc8",
+    "muted": "#2b6636",
+    "border": "#00ff4133",
+    "glow": "#00ff41"
+  },
+  "effects": {
+    "glow": true,
+    "scanlines": true,
+    "animations": true,
+    "crt": true
+  },
+  "typography": {
+    "font": "'VT323', monospace",
+    "monoFont": "'VT323', monospace"
+  }
+}
