@@ -6,6 +6,8 @@ export type ReadmeBlockType =
   | 'features'
   | 'tech_stack'
   | 'projects'
+  | 'languages'
+  | 'stats'
   | 'architecture'
   | 'installation'
   | 'usage'

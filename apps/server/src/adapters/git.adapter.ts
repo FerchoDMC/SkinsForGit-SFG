@@ -21,13 +21,15 @@ export class GitAdapter {
     const status: StatusResult = await git.status();
     const branches: BranchSummary = await git.branchLocal();
     const log: LogResult = await git.log({ maxCount: 1 });
+    const tags: TagResult = await git.tags();
 
     const lastCommit = log.latest
       ? {
           hash: log.latest.hash,
-          message: log.latest.message,
+          shortHash: log.latest.hash.substring(0, 7),
           author: log.latest.author_name,
-          date: log.latest.date
+          date: log.latest.date,
+          message: log.latest.message
         }
       : undefined;
 
@@ -36,7 +38,9 @@ export class GitAdapter {
       path: repoPath,
       currentBranch: status.current || branches.current || 'HEAD',
       isClean: status.isClean(),
+      totalCommits: log.total || 0,
       totalBranches: branches.all.length,
+      totalTags: tags.all.length,
       lastCommit
     };
   }
@@ -69,8 +73,13 @@ export class GitAdapter {
     }
 
     return {
-      isClean: status.isClean(),
+      branch: status.current || 'HEAD',
       currentBranch: status.current || 'HEAD',
+      isClean: status.isClean(),
+      staged: status.staged,
+      modified: status.modified,
+      untracked: status.not_added,
+      deleted: status.deleted,
       files,
       ahead: status.ahead,
       behind: status.behind
@@ -130,6 +139,7 @@ export class GitAdapter {
         date: commit?.date || new Date().toISOString(),
         parents: (commit as unknown as { parents?: string[] })?.parents || [],
         filesChanged,
+        insertions: additions,
         additions,
         deletions
       };

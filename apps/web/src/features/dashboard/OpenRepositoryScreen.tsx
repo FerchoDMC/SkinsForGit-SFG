@@ -130,10 +130,10 @@ export const OpenRepositoryScreen: React.FC = () => {
         const data = await res.json();
         setHealth(data);
       } else {
-        setHealth({ status: 'error', service: 'sfg-server' });
+        setHealth({ status: 'error', service: 'sfg-server', timestamp: new Date().toISOString() });
       }
     } catch {
-      setHealth({ status: 'error', service: 'sfg-server' });
+      setHealth({ status: 'error', service: 'sfg-server', timestamp: new Date().toISOString() });
     } finally {
       setLoadingHealth(false);
     }

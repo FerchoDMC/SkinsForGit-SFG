@@ -1,18 +1,18 @@
 import { z } from 'zod';
+import { BUILTIN_THEMES } from '../constants/index.js';
 
 export const HealthResponseSchema = z.object({
-  status: z.enum(['ok', 'error']),
-  service: z.string(),
-  version: z.string().optional(),
-  uptime: z.number().optional()
+  status: z.string(),
+  timestamp: z.string().optional(),
+  service: z.string().optional()
 });
 
 export const OpenRepoSchema = z.object({
-  path: z.string().min(1, 'Path is required')
+  path: z.string().min(1, 'Repository path is required')
 });
 
 export const CommitsQuerySchema = z.object({
-  limit: z.coerce.number().min(1).max(500).default(50),
+  limit: z.coerce.number().min(1).max(500).optional().default(50),
   branch: z.string().optional()
 });
 
@@ -44,9 +44,15 @@ export const ThemeTypographySchema = z.object({
 
 export const ThemeDefinitionSchema = z.object({
   name: z.string().min(1),
-  version: z.string(),
+  version: z.string().default('1.0.0'),
   description: z.string().optional(),
   colors: ThemeColorsSchema,
   effects: ThemeEffectsSchema,
   typography: ThemeTypographySchema
+});
+
+export const BuiltinThemeSchema = z.enum(BUILTIN_THEMES);
+
+export const GitHubUsernameSchema = z.object({
+  username: z.string().min(1, 'GitHub username is required').regex(/^[a-zA-Z0-9_-]+$/, 'Invalid GitHub username format')
 });

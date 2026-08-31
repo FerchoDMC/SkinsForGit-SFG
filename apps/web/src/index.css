@@ -1,64 +1,107 @@
 @import "tailwindcss";
 
-:root {
-  --sfg-bg: #0d1117;
-  --sfg-surface: #161b22;
-  --sfg-primary: #58a6ff;
-  --sfg-secondary: #8b949e;
-  --sfg-success: #3fb950;
-  --sfg-warning: #d29922;
-  --sfg-error: #f85149;
-  --sfg-text: #c9d1d9;
-  --sfg-muted: #8b949e;
-  --sfg-border: #30363d;
-  --sfg-glow: #58a6ff;
-  --sfg-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --sfg-mono-font-family: 'JetBrains Mono', 'Fira Code', monospace;
-  --sfg-effects-glow: 0;
-  --sfg-effects-scanlines: 0;
-  --sfg-effects-animations: 1;
+@layer base {
+  :root {
+    --sfg-bg: #0d1117;
+    --sfg-surface: #161b22;
+    --sfg-primary: #58a6ff;
+    --sfg-secondary: #8b949e;
+    --sfg-success: #3fb950;
+    --sfg-warning: #d29922;
+    --sfg-error: #f85149;
+    --sfg-text: #c9d1d9;
+    --sfg-muted: #8b949e;
+    --sfg-border: #30363d;
+    --sfg-glow: #58a6ff;
+    --sfg-font-family: 'Inter', sans-serif;
+    --sfg-mono-font-family: 'JetBrains Mono', monospace;
+    --sfg-effects-glow: 0;
+    --sfg-effects-scanlines: 0;
+    --sfg-effects-animations: 1;
+  }
+
+  body {
+    background-color: var(--sfg-bg);
+    color: var(--sfg-text);
+    font-family: var(--sfg-font-family);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Custom HUD Scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--sfg-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--sfg-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--sfg-primary);
+  }
 }
 
-body {
-  background-color: var(--sfg-bg);
-  color: var(--sfg-text);
-  font-family: var(--sfg-font-family);
-  overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-code, kbd, samp, pre, .font-mono {
-  font-family: var(--sfg-mono-font-family);
-}
-
-/* Futuristic Scanline Effect */
-.scanlines {
-  position: relative;
-}
-.scanlines::before {
-  content: " ";
-  display: block;
-  position: absolute;
-  top: 0; left: 0; bottom: 0; right: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-  z-index: 40;
-  background-size: 100% 3px, 3px 100%;
-  pointer-events: none;
-  opacity: var(--sfg-effects-scanlines);
-}
-
-/* Subtle Neon Glow effect */
-.glow-primary {
-  box-shadow: 0 0 15px var(--sfg-glow), inset 0 0 15px rgba(88, 166, 255, 0.1);
-}
-
-.text-glow {
-  text-shadow: 0 0 8px var(--sfg-glow);
-}
-
-/* Glass panel */
+/* Glassmorphism & HUD Styling Utilities */
 .hud-panel {
-  background-color: var(--sfg-surface);
+  background: var(--sfg-surface);
   border: 1px solid var(--sfg-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hud-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.glow-primary {
+  box-shadow: 0 0 20px -5px var(--sfg-glow);
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Optional HUD Overlay Scanlines */
+.scanlines-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
+  opacity: 0.6;
 }

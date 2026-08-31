@@ -62,6 +62,7 @@ export class FilesystemAdapter {
             result.push({
               path: relativePath,
               name: entry.name,
+              isDirectory: true,
               type: 'directory',
               children: buildTree(fullPath, depth + 1)
             });
@@ -76,6 +77,7 @@ export class FilesystemAdapter {
             result.push({
               path: relativePath,
               name: entry.name,
+              isDirectory: false,
               type: 'file',
               size
             });
@@ -94,6 +96,7 @@ export class FilesystemAdapter {
     return {
       path: '.',
       name: rootName,
+      isDirectory: true,
       type: 'directory',
       children: buildTree(repoPath, 1)
     };
